@@ -10,9 +10,9 @@
     <link rel="icon" href="assets/logo.png" type="image/png">
     <style>
         .feedback-page {
-            max-width: 1000px;
+            max-width: 800px;
             margin: 0 auto;
-            padding: 140px 20px 40px;
+            padding: 140px 20px 60px;
         }
 
         .feedback-hero {
@@ -33,45 +33,58 @@
             font-size: 1.05rem;
         }
 
-        .feedback-container {
-            padding: 16px;
-        }
-
-        .feedback-form {
-            display: block;
-            width: 100%;
-            min-height: 1100px;
-            border: 0;
-            border-radius: 12px;
-            background: #fff;
-        }
-
-        .feedback-fallback {
-            margin: 20px 0 0;
-            color: var(--text-secondary);
-            text-align: center;
-        }
-
-        .feedback-fallback a {
-            color: var(--accent-color);
-        }
-
         .brand-link {
             color: inherit;
             text-decoration: none;
         }
 
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary, #fff);
+        }
+
+        select.form-input {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        select.form-input option {
+            background: #14141f;
+            color: #fff;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 24px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .radio-option input[type="radio"] {
+            accent-color: var(--accent-color, #6c63ff);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .success-actions {
+            margin-top: 20px;
+        }
+
         @media (max-width: 600px) {
             .feedback-page {
-                padding: 120px 14px 30px;
-            }
-
-            .feedback-container {
-                padding: 8px;
-            }
-
-            .feedback-form {
-                min-height: 1200px;
+                padding: 120px 14px 40px;
             }
         }
     </style>
@@ -99,22 +112,82 @@
         <header class="feedback-hero">
             <p class="eyebrow">Your voice matters</p>
             <h1>Expense Tracker <span class="highlight">Feedback</span></h1>
-            <p>Help us make the Expense Tracker better. Complete the form below to share your experience and suggestions.</p>
-            <p class="feedback-fallback">This Google Form currently requires a Google account with access.</p>
+            <p>Help us make the Expense Tracker better. Complete the form below to share your experience, report bugs, or suggest new features.</p>
         </header>
 
-        <section class="contact-container glass-card feedback-container" aria-label="Expense Tracker feedback form">
-            <iframe
-                class="feedback-form"
-                src="https://docs.google.com/forms/d/e/1FAIpQLSdpnbFDNZeXldGgtFw9534fqePvIyyfHXWzggdS9PZOlEIKDQ/viewform?embedded=true"
-                title="Expense Tracker feedback form"
-                loading="lazy">
-                Loading…
-            </iframe>
+        <section class="contact-container glass-card" aria-label="Expense Tracker feedback form">
+            <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdpnbFDNZeXldGgtFw9534fqePvIyyfHXWzggdS9PZOlEIKDQ/formResponse" method="POST" target="hidden_iframe" id="feedbackForm" class="contact-form">
+                
+                <!-- Question 1: Multiple choice / Category (entry.1887830146) -->
+                <div class="form-group">
+                    <label for="category" class="form-label">Feedback Type</label>
+                    <select id="category" name="entry.1887830146" class="form-input">
+                        <option value="" disabled selected>Select feedback type...</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="UI / UX Design">UI / UX Design</option>
+                        <option value="General Feedback">General Feedback</option>
+                    </select>
+                </div>
+
+                <!-- Question 2: Required Multiple choice / Rating (entry.111111834) -->
+                <div class="form-group">
+                    <label for="rating" class="form-label">Overall Experience</label>
+                    <select id="rating" name="entry.111111834" required class="form-input">
+                        <option value="" disabled selected>Select a rating...</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+
+                <!-- Question 3: Text input / Feedback details (entry.1317367439) -->
+                <div class="form-group">
+                    <textarea name="entry.1317367439" placeholder="Your Feedback / Suggestions" required class="form-input" rows="4"></textarea>
+                </div>
+
+                <!-- Question 4: Text input / Name (entry.469525489) -->
+                <div class="form-group">
+                    <input type="text" name="entry.469525489" placeholder="Your Name" class="form-input">
+                </div>
+
+                <!-- Question 5: Text input / Contact info (entry.1158972685) -->
+                <div class="form-group">
+                    <input type="text" name="entry.1158972685" placeholder="Email or Phone (Optional)" class="form-input">
+                </div>
+
+                <!-- Question 6: May we contact you if we need more information? (entry.101557785) -->
+                <div class="form-group">
+                    <span class="form-label">May we contact you if we need more information?</span>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="entry.101557785" value="Yes">
+                            <span>Yes</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="entry.101557785" value="No">
+                            <span>No</span>
+                        </label>
+                    </div>
+                </div>
+
+                <input type="hidden" name="fvv" value="1">
+                <input type="hidden" name="pageHistory" value="0">
+                <input type="hidden" name="submissionTimestamp" value="-1">
+
+                <button type="submit" class="btn-primary large submit-btn">Submit Feedback</button>
+            </form>
+
+            <div id="success-msg" class="success-msg" style="display: none;">
+                <p>Thank you! Your Expense Tracker feedback has been sent.</p>
+                <div class="success-actions">
+                    <a href="index.html#home" class="btn-secondary">Back to Home</a>
+                </div>
+            </div>
+
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
         </section>
-        <p class="feedback-fallback">
-            If the form doesn't load, <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpnbFDNZeXldGgtFw9534fqePvIyyfHXWzggdS9PZOlEIKDQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">open it directly in Google Forms</a>.
-        </p>
     </main>
 
     <footer>
@@ -131,5 +204,22 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        let feedbackSubmitted = false;
+        const feedbackForm = document.getElementById('feedbackForm');
+        const hiddenIframe = document.getElementById('hidden_iframe');
+        const successMsg = document.getElementById('success-msg');
+
+        feedbackForm.addEventListener('submit', function () {
+            feedbackSubmitted = true;
+        });
+
+        hiddenIframe.addEventListener('load', function () {
+            if (feedbackSubmitted) {
+                feedbackForm.style.display = 'none';
+                successMsg.style.display = 'block';
+            }
+        });
+    </script>
 </body>
 </html>

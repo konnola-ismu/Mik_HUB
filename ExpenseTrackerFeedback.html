@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Feedback | Mik HUB</title>
+    <meta name="description" content="Share your feedback about the Expense Tracker with Mik HUB.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <style>
+        .feedback-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 140px 20px 40px;
+        }
+
+        .feedback-hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .feedback-hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .feedback-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .feedback-container {
+            padding: 16px;
+        }
+
+        .feedback-form {
+            display: block;
+            width: 100%;
+            min-height: 1100px;
+            border: 0;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .feedback-fallback {
+            margin: 20px 0 0;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .feedback-fallback a {
+            color: var(--accent-color);
+        }
+
+        .brand-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .feedback-page {
+                padding: 120px 14px 30px;
+            }
+
+            .feedback-container {
+                padding: 8px;
+            }
+
+            .feedback-form {
+                min-height: 1200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="logo brand-link" href="index.html#home">
+                <img src="assets/logo.png" alt="Mik HUB Logo">
+                <span>Mik HUB</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="https://www.instagram.com/mik__hub?igsh=MWhmcHZrejlreHBydA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Instagram</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="feedback-page">
+        <header class="feedback-hero">
+            <p class="eyebrow">Your voice matters</p>
+            <h1>Expense Tracker <span class="highlight">Feedback</span></h1>
+            <p>Help us make the Expense Tracker better. Complete the form below to share your experience and suggestions.</p>
+            <p class="feedback-fallback">This Google Form currently requires a Google account with access.</p>
+        </header>
+
+        <section class="contact-container glass-card feedback-container" aria-label="Expense Tracker feedback form">
+            <iframe
+                class="feedback-form"
+                src="https://docs.google.com/forms/d/e/1FAIpQLSdpnbFDNZeXldGgtFw9534fqePvIyyfHXWzggdS9PZOlEIKDQ/viewform?embedded=true"
+                title="Expense Tracker feedback form"
+                loading="lazy">
+                Loading…
+            </iframe>
+        </section>
+        <p class="feedback-fallback">
+            If the form doesn't load, <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpnbFDNZeXldGgtFw9534fqePvIyyfHXWzggdS9PZOlEIKDQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">open it directly in Google Forms</a>.
+        </p>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/logo.png" alt="Mik HUB Logo">
+                <p>Mik HUB &copy; <span id="year"></span>. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="https://www.instagram.com/mik__hub?igsh=MWhmcHZrejlreHBydA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
